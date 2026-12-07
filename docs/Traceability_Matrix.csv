@@ -1,0 +1,11 @@
+Req ID,Requirement Description,Module,Test Case IDs,Tool / Artifact,Execution Result,Linked Defect IDs
+REQ-01,Display room overview cards and inspect complete room booking details and tabs,Overview & Details Modal,TC_SEL_01,Selenium (tc01_verifyOverviewRoomCardsAndInspectRecord),PASS,DEF-01
+REQ-02,Create new room booking records and update KPI totals and Reports table,Availability / Create Form,TC_SEL_02; TC_CYP_01,Selenium (tc02) & Cypress (hotel-room-lifecycle.cy.js),PASS,DEF-01; DEF-03; DEF-10
+REQ-03,Update existing room details/rates and advance workflow stages,Booking Details & Edit Modal,TC_SEL_03; TC_CYP_01,Selenium (tc03) & Cypress (hotel-room-lifecycle.cy.js),PASS,DEF-08; DEF-10
+REQ-04,Search/filter records and delete or restore sample room records,Workspace Search / Reset,TC_SEL_04; TC_CYP_01,Selenium (tc04) & Cypress (hotel-room-lifecycle.cy.js),PASS (Reset verified; Delete missing),DEF-05; DEF-06; DEF-07
+REQ-05,Form validation blocks empty required fields and invalid (<= 0) room rates,Form Validation,TC_SEL_05,Selenium (tc05_verifyFormValidationEmptyAndInvalidValue),PASS (Whitespace bypass logged),DEF-02; DEF-03
+REQ-06,Role perspective enforces Reviewer restrictions and Manager internal notes,RBAC & Notes,TC_SEL_06,Selenium (tc06_verifyRolePerspectiveAndAddInternalNote),PASS (New booking gap logged),DEF-04; DEF-09
+REQ-07,Handle baseline normal load (10 users) with HTTP 200 and < 5000ms latency,Performance / Baseline,JM_01,JMeter (scenario1_baseline_load.jmx),PASS (Avg 136ms / 0.00% err),DEF-11
+REQ-08,Serve multi-route pages and room photography assets under 20 concurrent users,Performance / Multi-Route,JM_02,JMeter (scenario2_multi_route_assets.jmx),FAIL (2/160 timeouts / 1.25% err),DEF-12
+REQ-09,Sustain 40-user spike burst within 4s without errors,Performance / Spike,JM_03,JMeter (scenario3_spike_traffic.jmx),PASS (Avg 52ms / 0.00% err),None
+REQ-10,Generate Extent Reports + screenshots + execution logs + JMeter dashboards,Reporting & CI Observability,All Suites,ExtentReports; Logback; Cypress Video; JMeter HTML,PASS,None

@@ -1,0 +1,76 @@
+2026-12-07 13:13:37.811 [main] INFO  c.h.listeners.ExtentTestListener - === Starting Test Suite: Critical Hotel Management Scenarios ===
+2026-12-07 13:13:37.826 [main] INFO  com.hearthstay.utils.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-07 13:13:39.972 [main] INFO  c.h.tests.HotelManagementTest - Navigating to https://www.altapplabs.com/demos/hotel-management-system
+2026-12-07 13:13:40.774 [main] INFO  c.h.listeners.ExtentTestListener - --- START TEST: tc01_verifyOverviewRoomCardsAndInspectRecord (TC_SEL_01: Verify Overview room cards and inspect selected room record details) ---
+2026-12-07 13:13:40.858 [main] INFO  c.h.tests.HotelManagementTest - [STEP] Verified initial Overview room card count: 5
+2026-12-07 13:13:40.930 [main] INFO  c.h.tests.HotelManagementTest - [STEP] Selected room card: Executive Suite · Room 401
+2026-12-07 13:13:41.659 [main] INFO  com.hearthstay.utils.ScreenshotUtil - Captured screenshot: reports/screenshots/TC01_SelectedRoom_20261207_131340_931.png
+2026-12-07 13:13:41.729 [main] INFO  c.h.tests.HotelManagementTest - [STEP] Opened Booking details modal for Executive Suite
+2026-12-07 13:13:41.922 [main] INFO  com.hearthstay.utils.ScreenshotUtil - Captured screenshot: reports/screenshots/TC01_BookingDetailsModal_20261207_131341_729.png
+2026-12-07 13:13:41.988 [main] INFO  c.h.listeners.ExtentTestListener - --- PASS TEST: tc01_verifyOverviewRoomCardsAndInspectRecord ---
+2026-12-07 13:13:42.192 [main] INFO  com.hearthstay.utils.ScreenshotUtil - Captured screenshot: reports/screenshots/tc01_verifyOverviewRoomCardsAndInspectRecord_PASS_20261207_131341_988.png
+2026-12-07 13:13:42.193 [main] INFO  com.hearthstay.utils.DriverFactory - Closing ChromeDriver session
+2026-12-07 13:13:42.290 [main] INFO  com.hearthstay.utils.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-07 13:13:43.022 [main] INFO  c.h.tests.HotelManagementTest - Navigating to https://www.altapplabs.com/demos/hotel-management-system
+2026-12-07 13:13:43.565 [main] INFO  c.h.listeners.ExtentTestListener - --- START TEST: tc02_createNewRoomBookingRecord (TC_SEL_02: Create a new room booking record and verify KPI & Reports update) ---
+2026-12-07 13:13:43.731 [main] INFO  c.h.tests.HotelManagementTest - [STEP] Opened New booking creation modal
+2026-12-07 13:13:44.006 [main] INFO  c.h.tests.HotelManagementTest - [STEP] Filled New booking form fields
+2026-12-07 13:13:44.157 [main] INFO  com.hearthstay.utils.ScreenshotUtil - Captured screenshot: reports/screenshots/TC02_FilledCreateForm_20261207_131344_006.png
+2026-12-07 13:13:44.212 [main] INFO  c.h.tests.HotelManagementTest - [STEP] Status notice displayed: NEW-424185 created in Availability.
+2026-12-07 13:13:44.249 [main] INFO  c.h.tests.HotelManagementTest - [STEP] Workspace KPI Total records after creation: 10
+2026-12-07 13:13:44.338 [main] INFO  com.hearthstay.utils.ScreenshotUtil - Captured screenshot: reports/screenshots/TC02_WorkspaceKPI_20261207_131344_249.png
+2026-12-07 13:13:44.389 [main] INFO  c.h.tests.HotelManagementTest - [STEP] Verified new record presence in Reports table: true
+2026-12-07 13:13:44.480 [main] INFO  com.hearthstay.utils.ScreenshotUtil - Captured screenshot: reports/screenshots/TC02_ReportsRow_20261207_131344_390.png
+2026-12-07 13:13:44.481 [main] INFO  c.h.listeners.ExtentTestListener - --- PASS TEST: tc02_createNewRoomBookingRecord ---
+2026-12-07 13:13:44.566 [main] INFO  com.hearthstay.utils.ScreenshotUtil - Captured screenshot: reports/screenshots/tc02_createNewRoomBookingRecord_PASS_20261207_131344_481.png
+2026-12-07 13:13:44.567 [main] INFO  com.hearthstay.utils.DriverFactory - Closing ChromeDriver session
+2026-12-07 13:13:44.654 [main] INFO  com.hearthstay.utils.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-07 13:13:45.270 [main] INFO  c.h.tests.HotelManagementTest - Navigating to https://www.altapplabs.com/demos/hotel-management-system
+2026-12-07 13:13:45.877 [main] INFO  c.h.listeners.ExtentTestListener - --- START TEST: tc03_updateRoomRecordAndAdvanceStage (TC_SEL_03: Update existing room record details and advance workflow stage) ---
+2026-12-07 13:13:45.996 [main] INFO  c.h.tests.HotelManagementTest - [STEP] Opened first record details from Workspace
+2026-12-07 13:13:46.182 [main] INFO  c.h.tests.HotelManagementTest - [STEP] Edited room record name and rate
+2026-12-07 13:13:46.355 [main] INFO  com.hearthstay.utils.ScreenshotUtil - Captured screenshot: reports/screenshots/TC03_EditForm_20261207_131346_183.png
+2026-12-07 13:13:46.406 [main] INFO  c.h.tests.HotelManagementTest - [STEP] Update notice displayed: HOS-100 updated in Availability.
+2026-12-07 13:13:46.497 [main] INFO  c.h.tests.HotelManagementTest - [STEP] Verified updated value inside Booking details modal
+2026-12-07 13:13:46.533 [main] INFO  c.h.tests.HotelManagementTest - [STEP] Advanced record stage via modal action button
+2026-12-07 13:13:46.627 [main] INFO  com.hearthstay.utils.ScreenshotUtil - Captured screenshot: reports/screenshots/TC03_StageAdvanced_20261207_131346_533.png
+2026-12-07 13:13:46.657 [main] INFO  c.h.listeners.ExtentTestListener - --- PASS TEST: tc03_updateRoomRecordAndAdvanceStage ---
+2026-12-07 13:13:46.754 [main] INFO  com.hearthstay.utils.ScreenshotUtil - Captured screenshot: reports/screenshots/tc03_updateRoomRecordAndAdvanceStage_PASS_20261207_131346_657.png
+2026-12-07 13:13:46.754 [main] INFO  com.hearthstay.utils.DriverFactory - Closing ChromeDriver session
+2026-12-07 13:13:46.865 [main] INFO  com.hearthstay.utils.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-07 13:13:47.443 [main] INFO  c.h.tests.HotelManagementTest - Navigating to https://www.altapplabs.com/demos/hotel-management-system
+2026-12-07 13:13:48.351 [main] INFO  c.h.listeners.ExtentTestListener - --- START TEST: tc04_searchFilterAndResetSampleRecords (TC_SEL_04: Search, stage filter, and Reset sample state restoration) ---
+2026-12-07 13:13:48.792 [main] INFO  c.h.tests.HotelManagementTest - [STEP] Filtered Workspace by search 'Suite' (visible slots=4)
+2026-12-07 13:13:48.902 [main] INFO  com.hearthstay.utils.ScreenshotUtil - Captured screenshot: reports/screenshots/TC04_SearchSuite_20261207_131348_793.png
+2026-12-07 13:13:48.941 [main] INFO  c.h.tests.HotelManagementTest - [STEP] Applied stage filter: Confirmed
+2026-12-07 13:13:48.987 [main] INFO  c.h.tests.HotelManagementTest - [STEP] Clicked Reset sample: The original sample records have been restored.
+2026-12-07 13:13:49.072 [main] INFO  com.hearthstay.utils.ScreenshotUtil - Captured screenshot: reports/screenshots/TC04_ResetNotice_20261207_131348_987.png
+2026-12-07 13:13:49.111 [main] INFO  c.h.tests.HotelManagementTest - [STEP] Verified KPI Total records restored to: 09
+2026-12-07 13:13:49.111 [main] INFO  c.h.listeners.ExtentTestListener - --- PASS TEST: tc04_searchFilterAndResetSampleRecords ---
+2026-12-07 13:13:49.203 [main] INFO  com.hearthstay.utils.ScreenshotUtil - Captured screenshot: reports/screenshots/tc04_searchFilterAndResetSampleRecords_PASS_20261207_131349_111.png
+2026-12-07 13:13:49.204 [main] INFO  com.hearthstay.utils.DriverFactory - Closing ChromeDriver session
+2026-12-07 13:13:49.294 [main] INFO  com.hearthstay.utils.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-07 13:13:49.871 [main] INFO  c.h.tests.HotelManagementTest - Navigating to https://www.altapplabs.com/demos/hotel-management-system
+2026-12-07 13:13:50.405 [main] INFO  c.h.listeners.ExtentTestListener - --- START TEST: tc05_verifyFormValidationEmptyAndInvalidValue (TC_SEL_05: Form validation blocks empty required fields and zero/negative Value (₦)) ---
+2026-12-07 13:13:50.593 [main] INFO  c.h.tests.HotelManagementTest - [STEP] Empty Booking name validationMessage='Please fill in this field.'
+2026-12-07 13:13:51.265 [main] INFO  com.hearthstay.utils.ScreenshotUtil - Captured screenshot: reports/screenshots/TC05_EmptyFieldValidation_20261207_131350_594.png
+2026-12-07 13:13:51.474 [main] INFO  c.h.tests.HotelManagementTest - [STEP] Zero Value validationMessage='Value must be greater than or equal to 1.'
+2026-12-07 13:13:51.665 [main] INFO  com.hearthstay.utils.ScreenshotUtil - Captured screenshot: reports/screenshots/TC05_ZeroValueValidation_20261207_131351_474.png
+2026-12-07 13:13:51.737 [main] INFO  c.h.tests.HotelManagementTest - [STEP] Negative Value=-50 checkValidity=false
+2026-12-07 13:13:51.774 [main] INFO  c.h.listeners.ExtentTestListener - --- PASS TEST: tc05_verifyFormValidationEmptyAndInvalidValue ---
+2026-12-07 13:13:51.894 [main] INFO  com.hearthstay.utils.ScreenshotUtil - Captured screenshot: reports/screenshots/tc05_verifyFormValidationEmptyAndInvalidValue_PASS_20261207_131351_774.png
+2026-12-07 13:13:51.896 [main] INFO  com.hearthstay.utils.DriverFactory - Closing ChromeDriver session
+2026-12-07 13:13:51.994 [main] INFO  com.hearthstay.utils.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-07 13:13:52.552 [main] INFO  c.h.tests.HotelManagementTest - Navigating to https://www.altapplabs.com/demos/hotel-management-system
+2026-12-07 13:13:53.194 [main] INFO  c.h.listeners.ExtentTestListener - --- START TEST: tc06_verifyRolePerspectiveAndAddInternalNote (TC_SEL_06: Verify Reviewer RBAC restrictions and Manager internal note creation) ---
+2026-12-07 13:13:53.256 [main] INFO  c.h.tests.HotelManagementTest - [STEP] Switched workspace role perspective to Reviewer
+2026-12-07 13:13:53.693 [main] INFO  com.hearthstay.utils.ScreenshotUtil - Captured screenshot: reports/screenshots/TC06_ReviewerRole_20261207_131353_257.png
+2026-12-07 13:13:53.757 [main] INFO  c.h.tests.HotelManagementTest - [STEP] Reviewer modal permissions -> editEnabled=false, advanceEnabled=false
+2026-12-07 13:13:53.950 [main] INFO  com.hearthstay.utils.ScreenshotUtil - Captured screenshot: reports/screenshots/TC06_ReviewerPermissions_20261207_131353_757.png
+2026-12-07 13:13:54.016 [main] INFO  c.h.tests.HotelManagementTest - [STEP] Switched role perspective back to Manager
+2026-12-07 13:13:54.206 [main] INFO  c.h.tests.HotelManagementTest - [STEP] Added internal note in Notes & files tab
+2026-12-07 13:13:54.404 [main] INFO  com.hearthstay.utils.ScreenshotUtil - Captured screenshot: reports/screenshots/TC06_InternalNoteAdded_20261207_131354_206.png
+2026-12-07 13:13:54.449 [main] INFO  c.h.listeners.ExtentTestListener - --- PASS TEST: tc06_verifyRolePerspectiveAndAddInternalNote ---
+2026-12-07 13:13:54.640 [main] INFO  com.hearthstay.utils.ScreenshotUtil - Captured screenshot: reports/screenshots/tc06_verifyRolePerspectiveAndAddInternalNote_PASS_20261207_131354_449.png
+2026-12-07 13:13:54.641 [main] INFO  com.hearthstay.utils.DriverFactory - Closing ChromeDriver session
+2026-12-07 13:13:54.843 [main] INFO  c.h.listeners.ExtentTestListener - === Finished Test Suite: Critical Hotel Management Scenarios ===

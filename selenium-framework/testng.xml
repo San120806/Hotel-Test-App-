@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Hearthstay Hotel Management System Suite" verbose="1">
+    <listeners>
+        <listener class-name="com.hearthstay.listeners.ExtentTestListener"/>
+    </listeners>
+
+    <test name="Critical Hotel Management Scenarios">
+        <classes>
+            <class name="com.hearthstay.tests.HotelManagementTest"/>
+        </classes>
+    </test>
+</suite>

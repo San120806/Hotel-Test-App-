@@ -1,0 +1,12 @@
+{
+  "name": "hotel-management-cypress-tests",
+  "version": "1.0.0",
+  "description": "Cypress E2E automation for Hearthstay Hotel Management System",
+  "scripts": {
+    "cy:run": "cypress run",
+    "cy:open": "cypress open"
+  },
+  "devDependencies": {
+    "cypress": "^13.17.0"
+  }
+}

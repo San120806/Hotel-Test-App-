@@ -1,0 +1,16 @@
+# Maven / Java build artifacts
+selenium-framework/target/
+
+# Cypress dependencies & transient media
+cypress-tests/node_modules/
+cypress-tests/cypress/screenshots/
+cypress-tests/cypress/videos/
+
+# JMeter generated run outputs
+jmeter-tests/results/
+jmeter-tests/reports/
+
+# macOS & IDE files
+.DS_Store
+*.iml
+.idea/
