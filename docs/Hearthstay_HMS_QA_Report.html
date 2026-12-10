@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hearthstay Hotel Management System — QA &amp; Automation Project Report</title>
+<style>
+  @page {
+    size: A4;
+    margin: 14mm 14mm 16mm 14mm;
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 9px;
+      color: #64748b;
+    }
+    @bottom-left {
+      content: "Hearthstay HMS — Software Testing & QA Deliverables Report";
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 9px;
+      color: #64748b;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #0f172a;
+    line-height: 1.48;
+    font-size: 10.5pt;
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+  }
+
+  /* Cover Page */
+  .cover {
+    border: 1px solid #cbd5e1;
+    border-top: 6px solid #1e3a5f;
+    border-radius: 10px;
+    padding: 28px 28px 24px 28px;
+    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+    margin-bottom: 18px;
+    page-break-after: always;
+  }
+  .eyebrow {
+    font-size: 9pt;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #0369a1;
+    margin-bottom: 8px;
+  }
+  .cover h1 {
+    font-size: 23pt;
+    line-height: 1.18;
+    margin: 0 0 10px 0;
+    color: #0f172a;
+  }
+  .cover .subtitle {
+    font-size: 11.5pt;
+    color: #334155;
+    margin-bottom: 18px;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 16px 0 20px 0;
+  }
+  .meta-box {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .meta-label {
+    font-size: 8pt;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #64748b;
+    font-weight: 600;
+  }
+  .meta-val {
+    font-size: 9.8pt;
+    font-weight: 600;
+    color: #0f172a;
+    margin-top: 2px;
+    overflow-wrap: anywhere;
+  }
+
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 14px 0 18px 0;
+  }
+  .kpi-card {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+  }
+  .kpi-num {
+    font-size: 16pt;
+    font-weight: 800;
+    color: #1e3a5f;
+  }
+  .kpi-lbl {
+    font-size: 8.2pt;
+    color: #475569;
+    margin-top: 2px;
+  }
+
+  /* Headings & Modules */
+  .module {
+    margin-bottom: 18px;
+  }
+  .page-break {
+    page-break-before: always;
+  }
+  .module-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #1e3a5f;
+    padding-bottom: 5px;
+    margin: 14px 0 10px 0;
+    break-after: avoid;
+  }
+  .module-header h2 {
+    font-size: 13.5pt;
+    margin: 0;
+    color: #1e3a5f;
+  }
+  .module-tag {
+    font-size: 8pt;
+    font-weight: 700;
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  h3 {
+    font-size: 11pt;
+    color: #0f172a;
+    margin: 12px 0 6px 0;
+    break-after: avoid;
+  }
+  p { margin: 5px 0 8px 0; }
+  ul { margin: 4px 0 8px 18px; padding: 0; }
+  li { margin-bottom: 3px; }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 12px 0;
+    font-size: 8.8pt;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 6px 7px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #1e3a5f;
+    color: #ffffff;
+    font-weight: 600;
+  }
+  tr:nth-child(even) td { background: #f8fafc; }
+  tr { break-inside: avoid; }
+
+  /* Badges */
+  .badge {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 7.8pt;
+    font-weight: 700;
+  }
+  .pass { background: #dcfce7; color: #166534; }
+  .high { background: #fee2e2; color: #991b1b; }
+  .med  { background: #fef3c7; color: #92400e; }
+  .low  { background: #e0f2fe; color: #075985; }
+
+  /* Callouts & Code */
+  .callout {
+    background: #f0f9ff;
+    border-left: 4px solid #0284c7;
+    padding: 9px 12px;
+    border-radius: 0 6px 6px 0;
+    margin: 8px 0 12px 0;
+    break-inside: avoid;
+    font-size: 9.5pt;
+  }
+  .callout strong { color: #0369a1; }
+
+  pre {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 9px 11px;
+    border-radius: 6px;
+    font-family: "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+    font-size: 7.8pt;
+    line-height: 1.4;
+    overflow-x: hidden;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 6px 0 10px 0;
+    break-inside: avoid;
+  }
+  code {
+    font-family: "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+    background: #f1f5f9;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 8.8pt;
+  }
+
+  /* Screenshot Figures */
+  .fig-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 8px 0 12px 0;
+  }
+  .fig-single {
+    margin: 8px 0 12px 0;
+  }
+  figure {
+    margin: 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 6px;
+    background: #ffffff;
+    break-inside: avoid;
+  }
+  figure img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 4px;
+    border: 1px solid #e2e8f0;
+  }
+  figcaption {
+    font-size: 8.2pt;
+    color: #334155;
+    margin-top: 5px;
+    line-height: 1.3;
+  }
+
+  .qa-card {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 8px 11px;
+    margin-bottom: 8px;
+    background: #f8fafc;
+    break-inside: avoid;
+  }
+  .qa-q { font-weight: 700; color: #1e3a5f; margin-bottom: 3px; font-size: 9.5pt; }
+  .qa-a { font-size: 9.2pt; color: #1e293b; }
+</style>
+</head>
+<body>
+
+<!-- ==================== COVER PAGE ==================== -->
+<section class="cover">
+  <div class="eyebrow">Software Testing &amp; Quality Assurance — Project Submission Report</div>
+  <h1>Hearthstay Hotel Management System<br>Automated QA &amp; Performance Testing Report</h1>
+  <div class="subtitle">
+    End-to-End Functional Automation (Selenium POM &amp; Cypress), Performance Load Testing (Apache JMeter),
+    Observability (Extent Reports, Screenshots &amp; Logback), Defect Analysis, Traceability Matrix, and Jenkins CI/CD Pipeline.
+  </div>
+
+  <div class="meta-grid">
+    <div class="meta-box">
+      <div class="meta-label">Application Under Test (AUT)</div>
+      <div class="meta-val">https://www.altapplabs.com/demos/hotel-management-system</div>
+    </div>
+    <div class="meta-box">
+      <div class="meta-label">GitHub Repository</div>
+      <div class="meta-val">https://github.com/San120806/Hotel-Test-App-.git</div>
+    </div>
+    <div class="meta-box">
+      <div class="meta-label">Focus Area &amp; Test Scope</div>
+      <div class="meta-val">Room Records, Create / Read / Update / Reset, Form Validation &amp; RBAC</div>
+    </div>
+    <div class="meta-box">
+      <div class="meta-label">Execution Environment</div>
+      <div class="meta-val">macOS 15.7.7 (arm64) · Java 17 · Maven 3.10.1 · Node 24 · JMeter 5.6.3 · Jenkins 2.580.3</div>
+    </div>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi-card"><div class="kpi-num">8 / 8</div><div class="kpi-lbl">Deliverables Completed</div></div>
+    <div class="kpi-card"><div class="kpi-num">6 / 6</div><div class="kpi-lbl">Selenium Scenarios Passed</div></div>
+    <div class="kpi-card"><div class="kpi-num">1 / 1</div><div class="kpi-lbl">Cypress E2E Passed</div></div>
+    <div class="kpi-card"><div class="kpi-num">12</div><div class="kpi-lbl">Real Defects Logged</div></div>
+  </div>
+
+  <h3>Deliverables Index (Modular Breakdown)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:8%">Module</th>
+        <th style="width:32%">Deliverable</th>
+        <th style="width:42%">Implementation Artifact / Tool</th>
+        <th style="width:18%">Verification Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>M1</td><td>App Architecture &amp; Exploratory Findings</td><td>Chrome DevTools Inspection &amp; Network Analysis</td><td><span class="badge pass">Verified</span></td></tr>
+      <tr><td>M2</td><td>Deliverable 1: Selenium POM (6 Scenarios)</td><td>Java 17 + Selenium 4.27 + TestNG 7.10 (<code>selenium-framework/</code>)</td><td><span class="badge pass">6/6 PASS</span></td></tr>
+      <tr><td>M3</td><td>Deliverables 4 &amp; 5: Extent Reports, Screenshots, Logs</td><td>ExtentReports 5.1.2 + Commons IO + SLF4J/Logback</td><td><span class="badge pass">Generated</span></td></tr>
+      <tr><td>M4</td><td>Deliverable 2: Cypress E2E (1 Scenario)</td><td>Cypress 13.17.0 (<code>cypress-tests/</code>) + MP4 Video</td><td><span class="badge pass">1/1 PASS</span></td></tr>
+      <tr><td>M5</td><td>Deliverable 3: JMeter Load Tests (3 Scenarios)</td><td>Apache JMeter 5.6.3 (<code>jmeter-tests/</code>) + HTML Dashboards</td><td><span class="badge pass">0.00% Error</span></td></tr>
+      <tr><td>M6</td><td>Deliverable 6: Defect Report</td><td><code>docs/Defect_Report.md</code> &amp; <code>.csv</code> (12 Defects)</td><td><span class="badge pass">Documented</span></td></tr>
+      <tr><td>M7</td><td>Deliverable 7: Traceability Matrix (RTM)</td><td><code>docs/Traceability_Matrix.md</code> &amp; <code>.csv</code> (10 Reqs)</td><td><span class="badge pass">100% Mapped</span></td></tr>
+      <tr><td>M8</td><td>Deliverable 8: Jenkins CI/CD Pipeline</td><td>Declarative <code>Jenkinsfile</code> + GitHub SCM Build #1</td><td><span class="badge pass">Build #1 PASS</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ==================== MODULE 1 ==================== -->
+<section class="module">
+  <div class="module-header">
+    <h2>Module 1: Application Exploration &amp; Key Technical Findings</h2>
+    <span class="module-tag">Architecture &amp; Technical Context</span>
+  </div>
+  <p>
+    Before writing automation scripts, the target application (<strong>Hearthstay Hotel Management System</strong>) was inspected via Chrome DevTools (DOM, Accessibility Tree, Console, and Network tabs). Understanding how the app works internally shaped every test strategy:
+  </p>
+  <ul>
+    <li><strong>Frontend &amp; State Model:</strong> Built with Next.js (SSR HTML served via Vercel CDN). All interactive hotel operations (Create, Edit, Stage Advance, Search, Filter, Notes, Role Switching) run <strong>100% client-side in React memory</strong> (<code>"Changes stay in this preview session"</code>) and generate zero backend XHR/REST API calls.</li>
+    <li><strong>UI Navigation Nuance:</strong> The primary <code>New booking</code> button is <strong>not rendered on the initial Overview tab</strong>; it appears when switching to the <code>Workspace</code>, <code>Workflow</code>, or <code>Reports</code> tabs.</li>
+    <li><strong>Missing Identifiers (DOM Challenge):</strong> Form inputs across the application lack <code>id</code>, <code>name</code>, and <code>data-testid</code> attributes (Chrome DevTools flags 15 accessibility/form-field issues). Our POM uses resilient <code>aria-label</code> attributes and <code>&lt;label&gt;</code>-relative XPath locators.</li>
+    <li><strong>Hidden Modal Elements:</strong> Closed <code>&lt;dialog&gt;</code> components remain mounted in the DOM, so Cypress and Selenium target <code>dialog[open]</code> to isolate the active dialog cleanly.</li>
+    <li><strong>Missing Delete Action:</strong> No per-record Delete button exists anywhere in the UI; instead, <code>Reset sample</code> restores the baseline 9 records (<code>09</code>). This gap is logged as <code>DEF-05</code> and verified via reset assertions.</li>
+  </ul>
+
+  <div class="callout">
+    <strong>Key Finding — Why JMeter Tests Routes &amp; Media Assets Instead of POST APIs:</strong>
+    Because DevTools Network inspection confirmed <strong>0 XHR/Fetch API calls</strong> occur during room CRUD actions, testing fake REST endpoints would fail. Instead, JMeter load-tests the real SSR routes (<code>/demos/hotel-management-system</code>, <code>/solutions/hotel-management-system</code>) and room photography assets (<code>hotelstay.webp</code>, <code>hotelroom.webp</code>, <code>hotelsuite.webp</code>).
+  </div>
+</section>
+
+<!-- ==================== MODULE 2 ==================== -->
+<section class="module page-break">
+  <div class="module-header">
+    <h2>Module 2: Selenium POM Framework (Deliverable 1 — 6 Scenarios)</h2>
+    <span class="module-tag">Java 17 · Selenium 4.27 · TestNG 7.10</span>
+  </div>
+  <p>
+    Implemented using the <strong>Page Object Model (POM)</strong> design pattern under <code>selenium-framework/</code> so UI locators are cleanly separated from test assertions. Selenium Manager (built into Selenium 4.27) automatically manages ChromeDriver.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:24%">Class / Package</th>
+        <th style="width:76%">Responsibility in POM Architecture</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>pages/BasePage.java</code></td><td>Reusable <code>WebDriverWait</code> (15s), JavaScript scroll-into-view, dropdown selection, and HTML5 constraint helpers (<code>checkValidity()</code>, <code>validationMessage</code>).</td></tr>
+      <tr><td><code>pages/WorkbenchPage.java</code></td><td>Encapsulates Overview room cards, tab switching (Overview/Workspace/Workflow/Reports), KPI card counts, search/filter, role perspective dropdown, and <code>Reset sample</code>.</td></tr>
+      <tr><td><code>pages/BookingDetailsModal.java</code></td><td>Inspects modal details, verifies tabs (<code>Details</code>, <code>Activity</code>, <code>Notes &amp; files</code>, <code>Related modules</code>), triggers <code>Edit details</code> / <code>Move to</code>, and adds internal notes.</td></tr>
+      <tr><td><code>pages/BookingFormModal.java</code></td><td>Fills Create/Edit form fields (<code>Booking name</code>, <code>Resource / customer alias</code>, <code>Value (₦)</code>, <code>Owner</code>, <code>Stage</code>) and exposes inputs for negative validation checks.</td></tr>
+      <tr><td><code>base/BaseTest.java</code> &amp; <code>utils/</code></td><td>ThreadLocal ChromeDriver setup/teardown, SLF4J + Logback logging, screenshot capture, and TestNG <code>ExtentTestListener</code> integration.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Automated Scenarios Summary (<code>HotelManagementTest.java</code> — 6 / 6 Passed in 17.36s)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:12%">Test ID</th>
+        <th style="width:28%">Scenario</th>
+        <th style="width:48%">Key Steps &amp; Assertions</th>
+        <th style="width:12%">Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>TC_SEL_01</code></td><td>Overview Room Cards &amp; Details Modal (Read)</td><td>Asserts 5 room cards load; selects <code>Executive Suite · Room 401</code>; opens <code>Explore room record</code>; verifies <code>₦250,000</code> and all 4 modal tabs.</td><td><span class="badge pass">PASS</span></td></tr>
+      <tr><td><code>TC_SEL_02</code></td><td>Create New Room Booking Record (Create)</td><td>Switches to Workspace → <code>New booking</code> → creates <code>Ocean View Penthouse · Room 501</code> (<code>₦350,000</code>); asserts notice <code>created in Availability</code>, KPI <code>10</code>, and row in Reports.</td><td><span class="badge pass">PASS</span></td></tr>
+      <tr><td><code>TC_SEL_03</code></td><td>Update Record &amp; Advance Stage (Update)</td><td>Opens first record → <code>Edit details</code> → updates name to <code>Classic King · Room 201 VIP</code> &amp; rate <code>₦155,000</code>; verifies notice &amp; advances workflow stage.</td><td><span class="badge pass">PASS</span></td></tr>
+      <tr><td><code>TC_SEL_04</code></td><td>Search, Filter &amp; Reset Sample (Cleanup)</td><td>Creates temp record (<code>10</code>); searches <code>"Suite"</code> &amp; filters <code>Confirmed</code>; clicks <code>Reset sample</code> and asserts restoration notice + KPI returns to <code>09</code>.</td><td><span class="badge pass">PASS</span></td></tr>
+      <tr><td><code>TC_SEL_05</code></td><td>Form Validation (Negative Tests)</td><td>Submits empty required field → verifies <code>"Please fill in this field."</code>; enters <code>0</code> and <code>-50</code> in <code>Value (₦)</code> → verifies <code>"Value must be greater than or equal to 1."</code> and modal stays open.</td><td><span class="badge pass">PASS</span></td></tr>
+      <tr><td><code>TC_SEL_06</code></td><td>RBAC (Reviewer vs Manager) &amp; Notes</td><td>Switches <code>View as</code> to <code>Reviewer</code> → asserts <code>Roles and permissions</code> hidden and <code>Edit details</code>/<code>Move to</code> disabled; switches to <code>Manager</code> and adds internal note.</td><td><span class="badge pass">PASS</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="fig-grid">
+    <figure>
+      <img src="report_assets/tc01_selected_room.png" alt="TC01 Selected Room">
+      <figcaption><strong>TC_SEL_01:</strong> Selecting <em>Executive Suite · Room 401</em> on Overview and verifying the Selected Room Record panel.</figcaption>
+    </figure>
+    <figure>
+      <img src="report_assets/tc01_details_modal.png" alt="TC01 Details Modal">
+      <figcaption><strong>TC_SEL_01:</strong> <code>Booking details</code> modal showing rate (₦250,000) and all 4 detail tabs.</figcaption>
+    </figure>
+    <figure>
+      <img src="report_assets/tc02_create_form.png" alt="TC02 Create Form">
+      <figcaption><strong>TC_SEL_02:</strong> Filling <code>New booking</code> modal for <em>Ocean View Penthouse · Room 501</em> (₦350,000).</figcaption>
+    </figure>
+    <figure>
+      <img src="report_assets/tc02_reports_row.png" alt="TC02 Reports Table">
+      <figcaption><strong>TC_SEL_02:</strong> New record verified in <code>Reports</code> table and KPI Total incremented from <code>09</code> to <code>10</code>.</figcaption>
+    </figure>
+    <figure>
+      <img src="report_assets/tc03_edit_form.png" alt="TC03 Edit Form">
+      <figcaption><strong>TC_SEL_03:</strong> Editing existing room record name &amp; rate (₦155,000) via <code>Edit details</code>.</figcaption>
+    </figure>
+    <figure>
+      <img src="report_assets/tc04_reset_notice.png" alt="TC04 Reset Notice">
+      <figcaption><strong>TC_SEL_04:</strong> <code>Reset sample</code> status banner confirming original 9 sample records restored.</figcaption>
+    </figure>
+    <figure>
+      <img src="report_assets/tc05_zero_val.png" alt="TC05 Zero Validation">
+      <figcaption><strong>TC_SEL_05:</strong> Native HTML5 tooltip blocking <code>Value (₦) = 0</code> (<em>"Value must be greater than or equal to 1."</em>).</figcaption>
+    </figure>
+    <figure>
+      <img src="report_assets/tc06_reviewer_rbac.png" alt="TC06 Reviewer RBAC">
+      <figcaption><strong>TC_SEL_06:</strong> Under <code>Reviewer</code> role, <code>Edit details</code> and <code>Move to Confirmed</code> are disabled.</figcaption>
+    </figure>
+  </div>
+
+  <div class="fig-single" style="max-width: 88%; margin: 8px auto 12px auto;">
+    <figure>
+      <img src="report_assets/mvn_pass.png" alt="Maven Test Build Success">
+      <figcaption><strong>Maven Execution Proof:</strong> <code>mvn test</code> passing all 6 TestNG scenarios (<code>Tests run: 6, Failures: 0, Errors: 0, Skipped: 0</code> — <code>BUILD SUCCESS</code> in 18.45s).</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ==================== MODULE 3 ==================== -->
+<section class="module">
+  <div class="module-header">
+    <h2>Module 3: Extent Reports, Screenshots &amp; Logging (Deliverables 4 &amp; 5)</h2>
+    <span class="module-tag">ExtentReports 5.1.2 · SLF4J + Logback</span>
+  </div>
+  <p>
+    Observability is built directly into the TestNG execution lifecycle via <code>ExtentTestListener</code>, <code>ExtentReportManager</code>, <code>ScreenshotUtil</code>, and <code>logback.xml</code>:
+  </p>
+  <ul>
+    <li><strong>Extent Reports (<code>reports/ExtentReport.html</code>):</strong> Uses <code>ExtentSparkReporter</code> to generate an interactive HTML dashboard displaying pass/fail counts, timestamps, system metadata (OS, Java 17, URL), step logs, and inline embedded PNG thumbnails.</li>
+    <li><strong>Automatic &amp; Milestone Screenshots (<code>reports/screenshots/</code>):</strong> <code>ScreenshotUtil.capture()</code> saves timestamped PNGs on key test steps (via <code>logStepWithScreenshot()</code>) as well as automatically on test pass or failure inside <code>ITestListener</code>.</li>
+    <li><strong>Dual Console + File Logging (<code>logs/test-execution.log</code>):</strong> Configured via <code>logback.xml</code> with both <code>ConsoleAppender</code> and <code>FileAppender</code> so every step, notice banner, validation check, and WebDriver lifecycle event is persisted.</li>
+  </ul>
+
+  <div class="fig-single">
+    <figure>
+      <img src="report_assets/extent_report.png" alt="Extent Report HTML">
+      <figcaption><strong>ExtentReport.html:</strong> Interactive report showing all 6 passed tests, execution duration, step logs, and embedded step screenshots.</figcaption>
+    </figure>
+  </div>
+
+  <h3>Sample Execution Log Excerpt (<code>selenium-framework/logs/test-execution.log</code>)</h3>
+<pre>13:13:37.811 [main] INFO  c.h.listeners.ExtentTestListener - === Starting Test Suite: Critical Hotel Management Scenarios ===
+13:13:40.774 [main] INFO  c.h.listeners.ExtentTestListener - --- START TEST: tc01_verifyOverviewRoomCardsAndInspectRecord ---
+13:13:40.858 [main] INFO  c.h.tests.HotelManagementTest - [STEP] Verified initial Overview room card count: 5
+13:13:40.930 [main] INFO  c.h.tests.HotelManagementTest - [STEP] Selected room card: Executive Suite · Room 401
+13:13:41.659 [main] INFO  com.hearthstay.utils.ScreenshotUtil - Captured screenshot: reports/screenshots/TC01_SelectedRoom_20261207_131340_931.png
+13:13:41.988 [main] INFO  c.h.listeners.ExtentTestListener - --- PASS TEST: tc01_verifyOverviewRoomCardsAndInspectRecord ---
+13:13:44.212 [main] INFO  c.h.tests.HotelManagementTest - [STEP] Status notice displayed: NEW-424185 created in Availability.
+13:13:44.249 [main] INFO  c.h.tests.HotelManagementTest - [STEP] Workspace KPI Total records after creation: 10
+13:13:54.843 [main] INFO  c.h.listeners.ExtentTestListener - === Finished Test Suite: Critical Hotel Management Scenarios ===</pre>
+</section>
+
+<!-- ==================== MODULE 4 ==================== -->
+<section class="module">
+  <div class="module-header">
+    <h2>Module 4: Cypress E2E Automation (Deliverable 2 — 1 Scenario)</h2>
+    <span class="module-tag">Cypress 13.17.0 · Electron 118 / Chrome</span>
+  </div>
+  <p>
+    Implemented in <code>cypress-tests/cypress/e2e/hotel-room-lifecycle.cy.js</code> with <code>baseUrl: "https://www.altapplabs.com"</code>, <code>1440×900</code> viewport, automatic failure screenshots, and full MP4 video recording (<code>cypress/videos/hotel-room-lifecycle.cy.js.mp4</code>).
+  </p>
+  <ul>
+    <li><strong>Scenario <code>TC_CYP_01</code> (Passed in 4.6s):</strong> Loads the demo → asserts 5 Overview room cards → verifies baseline KPI <code>09</code> in Workspace → creates <code>Royal Lagoon Suite · Room 602</code> (<code>₦280,000</code>) → asserts creation notice &amp; KPI <code>10</code> → opens record in Reports → edits to <code>Royal Lagoon Suite · Room 602 VIP</code> (<code>₦310,000</code>) → clicks <code>Reset sample</code> and confirms restoration to <code>09</code>.</li>
+  </ul>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:24%">Comparison Aspect</th>
+        <th style="width:38%">Selenium POM (Java + TestNG)</th>
+        <th style="width:38%">Cypress E2E (JavaScript)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Architecture</td><td>External WebDriver protocol controlling Chrome; strict Page Object classes.</td><td>Runs inside browser event loop with automatic retry/waiting on DOM assertions.</td></tr>
+      <tr><td>Locator Handling</td><td><code>By.xpath</code> / <code>By.cssSelector</code> + explicit <code>WebDriverWait</code>.</td><td><code>cy.contains()</code> / <code>cy.get('dialog[open]')</code> with built-in retryability.</td></tr>
+      <tr><td>Reporting &amp; Media</td><td>ExtentReports HTML + step/fail PNGs + Logback log file.</td><td>Built-in interactive Test Runner UI + automatic MP4 video recording.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ==================== MODULE 5 ==================== -->
+<section class="module page-break">
+  <div class="module-header">
+    <h2>Module 5: JMeter Load &amp; Performance Testing (Deliverable 3 — 3 Scenarios)</h2>
+    <span class="module-tag">Apache JMeter 5.6.3 · Non-GUI CLI + HTML Dashboards</span>
+  </div>
+  <p>
+    Three JMeter test plans (<code>jmeter-tests/*.jmx</code>) were executed via <code>run-all.sh</code> in non-GUI mode to evaluate latency, throughput, APDEX score, and error rate across baseline, multi-route asset loading, and burst traffic conditions.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Scenario</th>
+        <th>Threads / Ramp-Up</th>
+        <th>Samples</th>
+        <th>Avg (ms)</th>
+        <th>Min / Max (ms)</th>
+        <th>95th Pct</th>
+        <th>Throughput</th>
+        <th>APDEX</th>
+        <th>Error %</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>JM_01 Baseline Load</strong><br><code>scenario1_baseline_load.jmx</code></td>
+        <td>10 users / 5s / 3 loops</td>
+        <td>30</td>
+        <td>85.47</td>
+        <td>27 / 442</td>
+        <td>349.05 ms</td>
+        <td>5.75 /s</td>
+        <td>1.000</td>
+        <td><span class="badge pass">0.00%</span></td>
+      </tr>
+      <tr>
+        <td><strong>JM_02 Multi-Route &amp; Assets</strong><br><code>scenario2_multi_route_assets.jmx</code></td>
+        <td>20 users / 10s / 2 loops (4 endpoints)</td>
+        <td>160</td>
+        <td>60.66</td>
+        <td>16 / 739</td>
+        <td>121.95 ms</td>
+        <td>13.85 /s</td>
+        <td>0.994</td>
+        <td><span class="badge pass">0.00%</span></td>
+      </tr>
+      <tr>
+        <td><strong>JM_03 Spike Traffic</strong><br><code>scenario3_spike_traffic.jmx</code></td>
+        <td>40 users / 4s / 2 loops (2 endpoints)</td>
+        <td>160</td>
+        <td>79.35</td>
+        <td>16 / 725</td>
+        <td>274.50 ms</td>
+        <td>34.37 /s</td>
+        <td>0.984</td>
+        <td><span class="badge pass">0.00%</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-size:8.8pt; color:#475569;">
+    <em>Note on Repeatability:</em> In an initial cold-cache run of <code>JM_02</code>, 2 of 160 samples (1.25%) experienced transient <code>java.net.SocketException: Operation timed out</code> (~45–47s), logged as intermittent defect <code>DEF-12</code>. Once CDN edges warmed, all 3 scenarios passed with 0.00% errors and APDEX ≥ 0.984.
+  </p>
+
+  <div class="fig-grid">
+    <figure>
+      <img src="report_assets/jmeter_s1.png" alt="JMeter Scenario 1 Dashboard">
+      <figcaption><strong>JM_01 Dashboard:</strong> 30 samples, APDEX <code>1.000</code>, <code>85.47 ms</code> average, <code>0.00%</code> errors.</figcaption>
+    </figure>
+    <figure>
+      <img src="report_assets/jmeter_s2.png" alt="JMeter Scenario 2 Dashboard">
+      <figcaption><strong>JM_02 Dashboard:</strong> 160 samples across 4 routes/assets, APDEX <code>0.994</code>, <code>60.66 ms</code> average, <code>0.00%</code> errors.</figcaption>
+    </figure>
+  </div>
+  <div class="fig-single">
+    <figure>
+      <img src="report_assets/jmeter_s3.png" alt="JMeter Scenario 3 Dashboard">
+      <figcaption><strong>JM_03 Spike Traffic Dashboard:</strong> 40-user 4s burst (160 samples), APDEX <code>0.984</code>, <code>34.37 req/s</code> throughput, <code>0.00%</code> errors.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ==================== MODULE 6 ==================== -->
+<section class="module page-break">
+  <div class="module-header">
+    <h2>Module 6: Defect Report (Deliverable 6 — 12 Real Defects Found)</h2>
+    <span class="module-tag">4 High · 5 Medium · 3 Low</span>
+  </div>
+  <p>
+    Exploratory, automated, accessibility, and performance testing uncovered <strong>12 concrete defects</strong> on the live Hearthstay demo (documented in <code>docs/Defect_Report.md</code> and <code>.csv</code>):
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:9%">ID</th>
+        <th style="width:9%">Severity</th>
+        <th style="width:24%">Summary / Title</th>
+        <th style="width:29%">Expected Behavior</th>
+        <th style="width:29%">Actual Behavior Observed</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>DEF-01</code></td><td><span class="badge high">High</span></td><td>New record fields mapped to wrong labels in <code>Record information</code></td><td>Room ref, type, rate plan, guest ref, booking ref match metadata.</td><td>Fields shifted: Room ref shows alias; Room type shows owner; Rate plan shows ID.</td></tr>
+      <tr><td><code>DEF-02</code></td><td><span class="badge high">High</span></td><td>Whitespace-only <code>Booking name</code> bypasses validation</td><td>Trim whitespace and reject blank names with validation error.</td><td><code>"   "</code> submits cleanly and renders a blank <code>&lt;h3&gt;</code> card heading.</td></tr>
+      <tr><td><code>DEF-03</code></td><td><span class="badge high">High</span></td><td>No duplicate room / double-booking validation</td><td>Warn or block booking identical room on same date/slot.</td><td>Two simultaneous bookings for <code>Classic King · Room 201</code> on <code>2026-11-16</code> succeed.</td></tr>
+      <tr><td><code>DEF-04</code></td><td><span class="badge high">High</span></td><td><code>Reviewer</code> role leaves <code>New booking</code> enabled</td><td>Read-only Reviewer role disables Create as well as Edit/Approve.</td><td><code>Edit details</code> &amp; <code>Move to</code> disabled in modal, but <code>New booking</code> works.</td></tr>
+      <tr><td><code>DEF-05</code></td><td><span class="badge med">Medium</span></td><td>Missing per-record Delete &amp; non-functional table checkboxes</td><td>Ability to delete individual records or run bulk row actions.</td><td>No Delete button exists; only global <code>Reset sample</code> restores initial state.</td></tr>
+      <tr><td><code>DEF-06</code></td><td><span class="badge med">Medium</span></td><td>Workspace calendar hides out-of-week records (Nov 23–24)</td><td>Calendar renders all 9 records or footer reflects visible subset.</td><td>Only 7 of 9 render in Nov 16–22 grid while footer states <code>Showing 9 of 9</code>.</td></tr>
+      <tr><td><code>DEF-07</code></td><td><span class="badge med">Medium</span></td><td><code>Inspect first record</code> ignores 0-result search state</td><td>Disable button or show <code>No matching records</code> empty state.</td><td>Calendar shows blank columns and button still opens unfiltered <code>HOS-100</code>.</td></tr>
+      <tr><td><code>DEF-08</code></td><td><span class="badge med">Medium</span></td><td>Non-hotel IT/CRM placeholder data leaked in modules</td><td>Hospitality rooms, guests, rate plans, and service tickets.</td><td>Lists <code>Laptop · AST-001</code>, <code>Generator</code>, CRM opportunities, and <code>Order tracking</code>.</td></tr>
+      <tr><td><code>DEF-09</code></td><td><span class="badge low">Low</span></td><td>Sidebar highlight &amp; <code>12 CONNECTED MODULES</code> mismatch</td><td>Active highlight matches <code>Availability</code>; Reviewer count updates to 11.</td><td><code>Dashboard</code> highlighted blue on load; count stays <code>12</code> when Roles hidden.</td></tr>
+      <tr><td><code>DEF-10</code></td><td><span class="badge low">Low</span></td><td>Missing input <code>id</code>/<code>name</code> &amp; concatenated modal <code>h2</code></td><td>Accessible form IDs/names and spaced heading <code>New booking</code>.</td><td>15 DevTools form-field issues; screen reader reads <code>Newbooking</code> / <code>Editbooking</code>.</td></tr>
+      <tr><td><code>DEF-11</code></td><td><span class="badge low">Low</span></td><td>Console <code>Permissions policy</code> unload error &amp; CSS preload warn</td><td>Clean browser console free of policy errors.</td><td><code>unload is not allowed</code> logged twice + unused CSS preload warning.</td></tr>
+      <tr><td><code>DEF-12</code></td><td><span class="badge med">Medium</span></td><td>Intermittent socket timeouts under cold-cache multi-route load</td><td>0.00% errors &lt; 5000ms under 20 concurrent users.</td><td>2/160 samples timed out (45–47s) on cold run; 0% error on warm rerun.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ==================== MODULE 7 ==================== -->
+<section class="module page-break">
+  <div class="module-header">
+    <h2>Module 7: Requirement Traceability Matrix (Deliverable 7 — 100% Coverage)</h2>
+    <span class="module-tag">10 / 10 Requirements Mapped</span>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:9%">Req ID</th>
+        <th style="width:28%">Requirement Description</th>
+        <th style="width:15%">Test Case(s)</th>
+        <th style="width:24%">Automation Artifact</th>
+        <th style="width:11%">Status</th>
+        <th style="width:13%">Defect(s)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>REQ-01</code></td><td>Display room overview cards &amp; inspect room booking details/tabs</td><td><code>TC_SEL_01</code></td><td>Selenium <code>tc01_verifyOverview...</code></td><td><span class="badge pass">PASS</span></td><td><code>DEF-01</code></td></tr>
+      <tr><td><code>REQ-02</code></td><td>Create new room booking records &amp; update KPI/Reports</td><td><code>TC_SEL_02</code>, <code>TC_CYP_01</code></td><td>Selenium <code>tc02</code> &amp; Cypress spec</td><td><span class="badge pass">PASS</span></td><td><code>DEF-01,03,10</code></td></tr>
+      <tr><td><code>REQ-03</code></td><td>Update room details/rates &amp; advance workflow stage</td><td><code>TC_SEL_03</code>, <code>TC_CYP_01</code></td><td>Selenium <code>tc03</code> &amp; Cypress spec</td><td><span class="badge pass">PASS</span></td><td><code>DEF-08,10</code></td></tr>
+      <tr><td><code>REQ-04</code></td><td>Search/filter records &amp; delete or restore sample data</td><td><code>TC_SEL_04</code>, <code>TC_CYP_01</code></td><td>Selenium <code>tc04</code> &amp; Cypress spec</td><td><span class="badge pass">PASS</span></td><td><code>DEF-05,06,07</code></td></tr>
+      <tr><td><code>REQ-05</code></td><td>Block empty required fields &amp; invalid (≤ 0) room rates</td><td><code>TC_SEL_05</code></td><td>Selenium <code>tc05_verifyFormValidation...</code></td><td><span class="badge pass">PASS</span></td><td><code>DEF-02,03</code></td></tr>
+      <tr><td><code>REQ-06</code></td><td>Enforce Reviewer RBAC restrictions &amp; Manager notes</td><td><code>TC_SEL_06</code></td><td>Selenium <code>tc06_verifyRolePerspective...</code></td><td><span class="badge pass">PASS</span></td><td><code>DEF-04,09</code></td></tr>
+      <tr><td><code>REQ-07</code></td><td>Sustain baseline load (10 users) with HTTP 200 &amp; &lt; 5s SLA</td><td><code>JM_01</code></td><td>JMeter <code>scenario1_baseline_load.jmx</code></td><td><span class="badge pass">PASS</span></td><td><code>DEF-11</code></td></tr>
+      <tr><td><code>REQ-08</code></td><td>Serve multi-route pages &amp; room images under 20 users</td><td><code>JM_02</code></td><td>JMeter <code>scenario2_multi_route_assets.jmx</code></td><td><span class="badge pass">PASS*</span></td><td><code>DEF-12</code></td></tr>
+      <tr><td><code>REQ-09</code></td><td>Sustain 40-user 4s burst spike with 0% HTTP errors</td><td><code>JM_03</code></td><td>JMeter <code>scenario3_spike_traffic.jmx</code></td><td><span class="badge pass">PASS</span></td><td>—</td></tr>
+      <tr><td><code>REQ-10</code></td><td>Generate ExtentReports, screenshots, logs &amp; JMeter HTML</td><td>All Suites</td><td>Listeners + Logback + JMeter + Jenkins</td><td><span class="badge pass">PASS</span></td><td>—</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:8.4pt; color:#475569; margin-top:-6px;"><em>*<code>JM_02</code> achieved 0.00% errors on final run; initial cold-cache transient timeouts are documented in <code>DEF-12</code>.</em></p>
+
+  <!-- ==================== MODULE 8 ==================== -->
+  <div class="module-header page-break" style="margin-top:10px;">
+    <h2>Module 8: Jenkins CI/CD Pipeline (Deliverable 8)</h2>
+    <span class="module-tag">Jenkins 2.580.3 · GitHub SCM</span>
+  </div>
+  <p>
+    A declarative <code>Jenkinsfile</code> connects Jenkins directly to GitHub (<code>https://github.com/San120806/Hotel-Test-App-.git</code>, branch <code>*/main</code>) and orchestrates all 4 stages sequentially:
+    <strong>1. Environment Check</strong> → <strong>2. Selenium POM Suite &amp; ExtentReport</strong> → <strong>3. Cypress E2E Automation</strong> → <strong>4. JMeter Load Tests</strong>, followed by a <code>post { always }</code> block that publishes TestNG JUnit XML results and archives all HTML reports, screenshots, logs, videos, and QA docs.
+  </p>
+
+  <div class="fig-single">
+    <figure>
+      <img src="report_assets/jenkins_pass.png" alt="Jenkins Build 1 Pass">
+      <figcaption><strong>Jenkins Pipeline Proof:</strong> Build <code>#1</code> passed (<code>✔</code>, 53s) pulling <code>Jenkinsfile</code> from GitHub repo <code>San120806/Hotel-Test-App-</code>.</figcaption>
+    </figure>
+  </div>
+</section>
+
+</body>
+</html>
